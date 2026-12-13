@@ -1,0 +1,76 @@
+---
+- name: Import certificate {{ __mikrotik_cert.name }}
+  when: >-
+    __mikrotik_cert.name not in
+    (
+      __mikrotik_installed_certs.result
+      | map(attribute='name')
+      | list
+    )
+  block:
+
+    - name: Create temporary certificate file in RAM
+      ansible.builtin.tempfile:
+        state: file
+        path: /dev/shm
+        prefix: mikrotik-cert-
+      register: __mikrotik_cert_tmp
+      delegate_to: localhost
+      no_log: true
+
+    - name: Upload and import certificate
+      block:
+
+        - name: Decrypt certificate into RAM
+          ansible.builtin.copy:
+            src: "{{ __mikrotik_cert.src }}"
+            dest: "{{ __mikrotik_cert_tmp.path }}"
+            decrypt: true
+            mode: "0600"
+          delegate_to: localhost
+          no_log: true
+
+        - name: Upload certificate to MikroTik
+          ansible.netcommon.net_put:
+            src: "{{ __mikrotik_cert_tmp.path }}"
+            dest: "{{ __mikrotik_cert.dest }}"
+            protocol: sftp
+          delegate_to: __mikrotik_network_cli
+          no_log: true
+
+        - name: Import certificate
+          community.routeros.command:
+            commands:
+              - >-
+                /certificate import
+                file-name={{ __mikrotik_cert.dest | community.routeros.quote_argument_value }}
+                name={{ __mikrotik_cert.name | community.routeros.quote_argument_value }}
+                passphrase={{ __mikrotik_cert.passphrase | default('') | community.routeros.quote_argument_value }}
+                trusted={{ 'yes' if __mikrotik_cert.trusted | default(false) else 'no' }}
+          delegate_to: __mikrotik_network_cli
+          register: __mikrotik_cert_import
+          no_log: true
+
+        - name: Validate certificate import
+          ansible.builtin.assert:
+            that:
+              - "'certificates-imported: 1' in __mikrotik_cert_import.stdout[0]"
+            fail_msg: "Failed to import certificate {{ __mikrotik_cert.name }}."
+          no_log: true
+
+      always:
+
+        - name: Remove decrypted certificate from RAM
+          ansible.builtin.file:
+            path: "{{ __mikrotik_cert_tmp.path }}"
+            state: absent
+          delegate_to: localhost
+          no_log: true
+
+        - name: Remove uploaded certificate if it remains
+          community.routeros.command:
+            commands:
+              - '/file remove [find name="{{ __mikrotik_cert.dest }}"]'
+          no_log: true
+          delegate_to: __mikrotik_network_cli
+          failed_when: false
