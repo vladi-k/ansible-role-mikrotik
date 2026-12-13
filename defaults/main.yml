@@ -1,10 +1,60 @@
 ---
+mikrotik_host: 192.168.88.1
+mikrotik_username: admin
+mikrotik_password: changeme
 mikrotik_certs: []
 mikrotik_ip_addresses: []
+mikrotik_interface_ovpn_clients: []
+mikrotik_ip_pools: []
 mikrotik_ip_dhcp_server_networks: []
 mikrotik_ip_dhcp_clients: []
-mikrotik_ip_services: []
-mikrotik_ip_pools: []
 mikrotik_ip_dhcp_server_leases: []
 mikrotik_ip_dns_statics: []
 mikrotik_ip_dns: ""
+mikrotik_ip_services: []
+
+mikrotik_config:
+  # IP addresses and interfaces
+  - variable: mikrotik_ip_addresses
+    path: ip address
+
+  - variable: mikrotik_interface_ovpn_clients
+    path: interface ovpn-client
+
+  # IP pools and DHCP
+  - variable: mikrotik_ip_pools
+    path: ip pool
+
+  - variable: mikrotik_ip_dhcp_server_networks
+    path: ip dhcp-server network
+
+  - variable: mikrotik_ip_dhcp_clients
+    path: ip dhcp-client
+
+  - variable: mikrotik_ip_dhcp_server_leases
+    path: ip dhcp-server lease
+
+  # DNS
+  - variable: mikrotik_ip_dns_statics
+    path: ip dns static
+    match_by:
+      - name
+
+  - variable: mikrotik_ip_dns
+    path: ip dns
+
+  # Firewall
+  - variable: mikrotik_ip_firewall_filters
+    path: ip firewall filter
+    ensure_order: true
+
+  - variable: mikrotik_ip_firewall_nats
+    path: ip firewall nat
+    ensure_order: true
+
+  # RouterOS services
+  - variable: mikrotik_ip_services
+    path: ip service
+    match_by:
+      - name
+    ignore_builtin: false

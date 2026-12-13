@@ -1,0 +1,31 @@
+---
+- name: Configure using api_modify - {{ __mikrotik_config_item.path }}
+  community.routeros.api_modify:
+    hostname: "{{ mikrotik_host }}"
+    username: "{{ mikrotik_username }}"
+    password: "{{ mikrotik_password }}"
+    path: "{{ __mikrotik_config_item.path }}"
+    data: "{{ lookup('ansible.builtin.vars', __mikrotik_config_item.variable) }}"
+    handle_entries_content: >-
+      {{
+        'remove'
+        if __mikrotik_config_item.ensure_order | default(false)
+        else 'ignore'
+      }}
+    handle_absent_entries: >-
+      {{
+        'remove'
+        if __mikrotik_config_item.ensure_order | default(false)
+        else 'ignore'
+      }}
+    ensure_order: "{{ __mikrotik_config_item.ensure_order | default(false) }}"
+  when: __mikrotik_config_item.match_by is not defined
+
+- name: Configure using matching - {{ __mikrotik_config_item.path }}
+  ansible.builtin.include_tasks:
+    file: configure_matched.yml
+  loop: "{{ lookup('ansible.builtin.vars', __mikrotik_config_item.variable) }}"
+  loop_control:
+    loop_var: __mikrotik_config_entry
+    label: "{{ __mikrotik_config_entry | to_json }}"
+  when: __mikrotik_config_item.match_by is defined

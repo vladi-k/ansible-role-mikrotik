@@ -1,0 +1,25 @@
+---
+- name: Get installed MikroTik certificates
+  community.routeros.api_info:
+    hostname: "{{ mikrotik_host }}"
+    username: "{{ mikrotik_username }}"
+    password: "{{ mikrotik_password }}"
+    path: certificate
+  register: __mikrotik_installed_certs
+
+- name: Create temporary MikroTik network connection
+  ansible.builtin.add_host:
+    name: __mikrotik_network_cli
+    ansible_host: "{{ mikrotik_host }}"
+    ansible_connection: ansible.netcommon.network_cli
+    ansible_network_os: community.routeros.routeros
+    ansible_user: "{{ mikrotik_username }}"
+    ansible_password: "{{ mikrotik_password }}"
+
+- name: Process MikroTik certificates
+  ansible.builtin.include_tasks:
+    file: certificate_import.yml
+  loop: "{{ mikrotik_certs }}"
+  loop_control:
+    loop_var: __mikrotik_cert
+    label: "{{ __mikrotik_cert.name }}"

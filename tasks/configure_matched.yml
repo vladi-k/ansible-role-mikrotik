@@ -1,0 +1,47 @@
+---
+- name: Validate matching fields for {{ __mikrotik_config_item.path }}
+  ansible.builtin.assert:
+    that:
+      - __mikrotik_config_item.match_by | length > 0
+      - >-
+        (
+          __mikrotik_config_item.match_by
+          | select('in', __mikrotik_config_entry.keys() | list)
+          | list
+          | length
+        ) == (__mikrotik_config_item.match_by | length)
+    fail_msg: >-
+      Invalid match_by configuration for {{ __mikrotik_config_item.path }}.
+      Every matching field must be present in the configuration entry.
+
+- name: Find and update {{ __mikrotik_config_item.path }}
+  community.routeros.api_find_and_modify:
+    hostname: "{{ mikrotik_host }}"
+    username: "{{ mikrotik_username }}"
+    password: "{{ mikrotik_password }}"
+    path: "{{ __mikrotik_config_item.path }}"
+    find: >-
+      {{
+        __mikrotik_config_entry
+        | dict2items
+        | selectattr('key', 'in', __mikrotik_config_item.match_by)
+        | items2dict
+      }}
+    values: "{{ __mikrotik_config_entry }}"
+    allow_no_matches: true
+    require_matches_max: 1
+    ignore_builtin: "{{ __mikrotik_config_item.ignore_builtin | default(true) }}"
+    ignore_dynamic: true
+  register: __mikrotik_match_result
+
+- name: Add missing entry {{ __mikrotik_config_item.path }}
+  community.routeros.api:
+    hostname: "{{ mikrotik_host }}"
+    username: "{{ mikrotik_username }}"
+    password: "{{ mikrotik_password }}"
+    path: "{{ __mikrotik_config_item.path }}"
+    add: >-
+      {%- for item in __mikrotik_config_entry | dict2items -%}
+      {{ (item.key ~ '=' ~ item.value) | community.routeros.quote_argument }}
+      {% endfor %}
+  when: __mikrotik_match_result.match_count == 0
