@@ -53,6 +53,7 @@ The role currently supports:
 | `mikrotik_ip_dhcp_clients` | `/ip dhcp-client` |
 | `mikrotik_ip_dhcp_server_leases` | `/ip dhcp-server lease` |
 | `mikrotik_ip_dhcp_server_networks` | `/ip dhcp-server network` |
+| `mikrotik_ip_dhcp_server_options` | `/ip dhcp-server option` |
 | `mikrotik_ip_dns_statics` | `/ip dns static` |
 | `mikrotik_ip_dns` | `/ip dns` |
 | `mikrotik_ip_pools` | `/ip pool` |
