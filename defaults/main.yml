@@ -9,6 +9,7 @@ mikrotik_ip_pools: []
 mikrotik_ip_dhcp_server_networks: []
 mikrotik_ip_dhcp_clients: []
 mikrotik_ip_dhcp_server_leases: []
+mikrotik_ip_dhcp_server_options: []
 mikrotik_ip_dns_statics: []
 mikrotik_ip_dns: ""
 mikrotik_ip_services: []
@@ -33,6 +34,9 @@ mikrotik_config:
 
   - variable: mikrotik_ip_dhcp_server_leases
     path: ip dhcp-server lease
+
+  - variable: mikrotik_ip_dhcp_server_options
+    path: ip dhcp-server option
 
   # DNS
   - variable: mikrotik_ip_dns_statics
