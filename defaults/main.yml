@@ -13,6 +13,7 @@ mikrotik_ip_dhcp_server_options: []
 mikrotik_ip_dns_statics: []
 mikrotik_ip_dns: ""
 mikrotik_ip_services: []
+mikrotik_ip_ssh: ""
 
 mikrotik_config:
   # IP addresses and interfaces
@@ -62,3 +63,7 @@ mikrotik_config:
     match_by:
       - name
     ignore_builtin: false
+
+ # RouterOS ssh
+  - variable: mikrotik_ip_ssh
+    path: ip ssh

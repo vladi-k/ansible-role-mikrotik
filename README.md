@@ -58,6 +58,7 @@ The role currently supports:
 | `mikrotik_ip_dns` | `/ip dns` |
 | `mikrotik_ip_pools` | `/ip pool` |
 | `mikrotik_ip_services` | `/ip service` |
+| `mikrotik_ip_ssh` | `/ip ssh` |
 | `mikrotik_interface_ovpn_clients` | `/interface ovpn-client` |
 | `mikrotik_ip_firewall_filters` | `/ip firewall filter` |
 | `mikrotik_ip_firewall_nats` | `/ip firewall nat` |
