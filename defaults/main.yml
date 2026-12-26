@@ -2,42 +2,96 @@
 mikrotik_host: 192.168.88.1
 mikrotik_username: admin
 mikrotik_password: changeme
+
+# Certificates
 mikrotik_certs: []
-mikrotik_ip_addresses: []
+
+# Bridges
+mikrotik_interface_bridges: []
+mikrotik_interface_bridge_ports: []
+
+# VLANs
+mikrotik_interface_vlans: []
+mikrotik_interface_bridge_vlans: []
+
+# VPN
 mikrotik_interface_ovpn_clients: []
+
+# Interface lists
+mikrotik_interface_lists: []
+mikrotik_interface_list_members: []
+
+# IP addresses
+mikrotik_ip_addresses: []
+
+# DHCP
 mikrotik_ip_pools: []
-mikrotik_ip_dhcp_server_networks: []
 mikrotik_ip_dhcp_clients: []
-mikrotik_ip_dhcp_server_leases: []
 mikrotik_ip_dhcp_server_options: []
+mikrotik_ip_dhcp_servers: []
+mikrotik_ip_dhcp_server_networks: []
+mikrotik_ip_dhcp_server_leases: []
+
+# DNS
 mikrotik_ip_dns_statics: []
 mikrotik_ip_dns: ""
+
+# Firewall
+mikrotik_ip_firewall_filters: []
+mikrotik_ip_firewall_nats: []
+
+# RouterOS services
 mikrotik_ip_services: []
 mikrotik_ip_ssh: ""
 
 mikrotik_config:
-  # IP addresses and interfaces
-  - variable: mikrotik_ip_addresses
-    path: ip address
+  # Bridges
+  - variable: mikrotik_interface_bridges
+    path: interface bridge
 
+  - variable: mikrotik_interface_bridge_ports
+    path: interface bridge port
+
+  # VLANs
+  - variable: mikrotik_interface_vlans
+    path: interface vlan
+
+  - variable: mikrotik_interface_bridge_vlans
+    path: interface bridge vlan
+
+  # VPN
   - variable: mikrotik_interface_ovpn_clients
     path: interface ovpn-client
 
-  # IP pools and DHCP
+  # Interface lists
+  - variable: mikrotik_interface_lists
+    path: interface list
+
+  - variable: mikrotik_interface_list_members
+    path: interface list member
+
+  # IP addresses
+  - variable: mikrotik_ip_addresses
+    path: ip address
+
+  # DHCP
   - variable: mikrotik_ip_pools
     path: ip pool
-
-  - variable: mikrotik_ip_dhcp_server_networks
-    path: ip dhcp-server network
 
   - variable: mikrotik_ip_dhcp_clients
     path: ip dhcp-client
 
-  - variable: mikrotik_ip_dhcp_server_leases
-    path: ip dhcp-server lease
-
   - variable: mikrotik_ip_dhcp_server_options
     path: ip dhcp-server option
+
+  - variable: mikrotik_ip_dhcp_servers
+    path: ip dhcp-server
+
+  - variable: mikrotik_ip_dhcp_server_networks
+    path: ip dhcp-server network
+
+  - variable: mikrotik_ip_dhcp_server_leases
+    path: ip dhcp-server lease
 
   # DNS
   - variable: mikrotik_ip_dns_statics
@@ -64,6 +118,5 @@ mikrotik_config:
       - name
     ignore_builtin: false
 
- # RouterOS ssh
   - variable: mikrotik_ip_ssh
     path: ip ssh
