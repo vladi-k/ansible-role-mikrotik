@@ -49,19 +49,27 @@ The role currently supports:
 
 | Variable | RouterOS path |
 |---|---|
+| `mikrotik_interface_bridges` | `/interface bridge` |
+| `mikrotik_interface_bridge_ports` | `/interface bridge port` |
+| `mikrotik_interface_bridge_vlans` | `/interface bridge vlan` |
+| `mikrotik_interface_vlans` | `/interface vlan` |
+| `mikrotik_interface_ovpn_clients` | `/interface ovpn-client` |
+| `mikrotik_interface_lists` | `/interface list` |
+| `mikrotik_interface_list_members` | `/interface list member` |
 | `mikrotik_ip_addresses` | `/ip address` |
+| `mikrotik_ip_pools` | `/ip pool` |
 | `mikrotik_ip_dhcp_clients` | `/ip dhcp-client` |
-| `mikrotik_ip_dhcp_server_leases` | `/ip dhcp-server lease` |
+| `mikrotik_ip_dhcp_servers` | `/ip dhcp-server` |
 | `mikrotik_ip_dhcp_server_networks` | `/ip dhcp-server network` |
+| `mikrotik_ip_dhcp_server_leases` | `/ip dhcp-server lease` |
 | `mikrotik_ip_dhcp_server_options` | `/ip dhcp-server option` |
 | `mikrotik_ip_dns_statics` | `/ip dns static` |
 | `mikrotik_ip_dns` | `/ip dns` |
-| `mikrotik_ip_pools` | `/ip pool` |
-| `mikrotik_ip_services` | `/ip service` |
-| `mikrotik_ip_ssh` | `/ip ssh` |
-| `mikrotik_interface_ovpn_clients` | `/interface ovpn-client` |
 | `mikrotik_ip_firewall_filters` | `/ip firewall filter` |
 | `mikrotik_ip_firewall_nats` | `/ip firewall nat` |
+| `mikrotik_ip_services` | `/ip service` |
+| `mikrotik_ip_ssh` | `/ip ssh` |
+
 
 Only configuration sections with a defined, non-empty variable are processed.
 
